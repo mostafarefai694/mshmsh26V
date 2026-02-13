@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mshmsh 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 35px 30px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 420px;
+    color: white;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+input {
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button {
+    padding: 15px;
+    border-radius: 35px;
+    border: none;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    width: 100%;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff2e63, #ff5f8f);
+    color: white;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="content">
+    <h1>For Mshmsh 💕</h1>
+    <p>Enter the Secret Code 💌</p>
+    <input type="password" id="password" placeholder="Our special word..." />
+    <button onclick="checkPassword()">Unlock My Heart 💖</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const correctPassword = "mshmsh"; // change if you want
+const music = document.getElementById("bgMusic");
+
+document.body.addEventListener("click", () => {
+    music.play();
+}, { once: true });
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if(input === correctPassword) {
+        showValentine();
+    } else {
+        alert("Hmmmm not quite 😘 Try again!");
+    }
+}
+
+function showValentine() {
+    document.getElementById("content").innerHTML = `
+        <h1>Mshmsh 💖</h1>
+        <p style="font-size:1.2rem;margin-bottom:20px;">Will You Be My Valentine?</p>
+        <button onclick="sayYes()">YES, FOREVER 💍</button>
+    `;
+}
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(x, y) {
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x, y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 6 + 2,
+            alpha: 1
+        });
+    }
+}
+
+function update() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x += Math.cos(p.angle)*p.speed;
+        p.y += Math.sin(p.angle)*p.speed;
+        p.alpha -= 0.02;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+        ctx.fill();
+
+        if(p.alpha<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(update);
+}
+update();
+
+function sayYes(){
+    createFirework(window.innerWidth/2, window.innerHeight/2);
+    setInterval(()=>{
+        createFirework(Math.random()*window.innerWidth, Math.random()*window.innerHeight/2);
+    },700);
+
+    document.getElementById("content").innerHTML = `
+        <h1>She Said YES!!! 💍💕</h1>
+        <p>You just made me the happiest man alive 🥹❤️</p>
+        <p>I love you forever, Mshmsh 😘</p>
+    `;
+}
+</script>
+
+</body>
+</html>
